@@ -1,17 +1,76 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
-  <rect width="400" height="400" fill="#ffffff"/>
-  <circle cx="200" cy="58" r="18" fill="#ffffff" stroke="#111111" stroke-width="5"/>
-  <path d="M200 76 V118" stroke="#111111" stroke-width="6" stroke-linecap="round"/>
-  <polygon points="200,118 214,148 186,148" fill="#ffffff" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
-  <rect x="168" y="148" width="64" height="28" fill="#ffffff" stroke="#111111" stroke-width="6"/>
-  <polygon points="70,214 200,148 330,214" fill="#ffffff" stroke="#111111" stroke-width="6" stroke-linejoin="round"/>
-  <rect x="86" y="214" width="228" height="118" fill="#ffffff" stroke="#111111" stroke-width="6"/>
-  <rect x="176" y="250" width="48" height="82" fill="#ffffff" stroke="#111111" stroke-width="6"/>
-  <rect x="112" y="242" width="36" height="46" rx="18" fill="#ffffff" stroke="#111111" stroke-width="5"/>
-  <rect x="252" y="242" width="36" height="46" rx="18" fill="#ffffff" stroke="#111111" stroke-width="5"/>
-  <rect x="112" y="300" width="36" height="20" fill="#ffffff" stroke="#111111" stroke-width="5"/>
-  <rect x="252" y="300" width="36" height="20" fill="#ffffff" stroke="#111111" stroke-width="5"/>
-  <path d="M48 332 H352" stroke="#111111" stroke-width="6" stroke-linecap="round"/>
-  <path d="M70 332 V356 H330 V332" fill="#ffffff" stroke="#111111" stroke-width="6"/>
-  <circle cx="200" cy="292" r="4" fill="#111111"/>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 1000" width="750" height="1000">
+  <rect width="750" height="1000" fill="#ffffff"/>
+  <rect x="0" y="0" width="750" height="1000" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="16" y="16" width="718" height="968" rx="18" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="620" cy="128" r="34" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="664,137 690,128 664,119" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="644.7,165.5 669.5,177.5 657.5,152.7" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="611,172 620,198 629,172" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="582.5,152.7 570.5,177.5 595.3,165.5" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="576,119 550,128 576,137" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="595.3,90.5 570.5,78.5 582.5,103.3" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="629,84 620,58 611,84" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="657.5,103.3 669.5,78.5 644.7,90.5" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="58" cy="128" r="23.4" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="86.8" cy="117.2" r="28.8" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="119.2" cy="128" r="21.6" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="88.6" cy="140.6" rx="45" ry="14.4" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="240" cy="104" r="20.8" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="265.6" cy="94.4" r="25.6" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="294.4" cy="104" r="19.2" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="267.2" cy="115.2" rx="40" ry="12.8" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M375 64 L404 148 H346 Z" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="375" cy="166" r="16" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="346" y="182" width="58" height="64" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M292 246 H458 L492 304 H258 Z" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="250" y="304" width="250" height="72" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M272 364 V339 A23 23 0 0 1 318 339 V364 Z" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="291.5" y="335.3" width="7" height="28.7" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="280" y="345.8" width="30" height="7" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M352 364 V339 A23 23 0 0 1 398 339 V364 Z" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="371.5" y="335.3" width="7" height="28.7" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="360" y="345.8" width="30" height="7" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M432 364 V339 A23 23 0 0 1 478 339 V364 Z" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="451.5" y="335.3" width="7" height="28.7" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="440" y="345.8" width="30" height="7" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M120 376 H630 L668 448 H82 Z" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="110" y="448" width="530" height="300" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="148" y="458" width="88" height="40" rx="3" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="244" y="458" width="88" height="40" rx="3" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="340" y="458" width="88" height="40" rx="3" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="436" y="458" width="88" height="40" rx="3" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="532" y="458" width="88" height="40" rx="3" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="168" y="504" width="88" height="40" rx="3" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="264" y="504" width="88" height="40" rx="3" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="360" y="504" width="88" height="40" rx="3" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="456" y="504" width="88" height="40" rx="3" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="552" y="504" width="88" height="40" rx="3" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M150 680 V599 A39 39 0 0 1 228 599 V680 Z" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="185.5" y="592.8" width="7" height="87.2" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="158" y="634.4" width="62" height="7" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M250 680 V599 A39 39 0 0 1 328 599 V680 Z" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="285.5" y="592.8" width="7" height="87.2" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="258" y="634.4" width="62" height="7" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="356" y="590" width="88" height="158" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="424" cy="672" r="7" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M470 680 V599 A39 39 0 0 1 548 599 V680 Z" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="505.5" y="592.8" width="7" height="87.2" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="478" y="634.4" width="62" height="7" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="150" y="748" width="450" height="26" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="128" y="774" width="494" height="26" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="106" y="800" width="538" height="26" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M28 860 C160 810 280 890 400 850 C520 810 620 884 722 852 V972 H28 Z" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="110" cy="920" r="20.3" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="105.7" y="937.4" width="8.7" height="34.8" rx="2" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="200" cy="940" r="18.2" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="196.1" y="955.6" width="7.8" height="31.2" rx="2" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="560" cy="924" r="20.3" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="555.6" y="941.4" width="8.7" height="34.8" rx="2" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="650" cy="942" r="18.2" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="646.1" y="957.6" width="7.8" height="31.2" rx="2" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="78" cy="830" rx="34" ry="52" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="68" y="870" width="20" height="40" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="672" cy="830" rx="34" ry="52" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="662" y="870" width="20" height="40" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
 </svg>
