@@ -584,7 +584,7 @@
     var goal = Number(data.goal) || 150, lit = Number(data.lit) || 0;
     body.append(h("section", { class: "b6-card center" }, [
       h("p", { class: "b6-kicker", text: "Light Up Bay 6" }),
-      h("p", { class: "b6-big", text: lit + " of " + goal }),
+      h("p", { class: "b6-big", text: lit >= goal ? "Goal reached! " + lit + " lights" : lit + " of " + goal }),
       h("div", { class: "b6-bar big" }, [h("span", { class: "b6-bar-fill", style: "width:" + Math.min(100, Math.round((lit / goal) * 100)) + "%" })]),
       h("p", { class: "b6-muted", text: "Every finished activity adds light for Christ." })
     ]));

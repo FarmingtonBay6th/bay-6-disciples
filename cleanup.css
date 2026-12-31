@@ -117,3 +117,11 @@ body[data-dim="on"] .b6-brow.me, body[data-dim="on"] .b6-pod.me, body[data-dim="
 .b6-play-sub { font-size: 13px; color: var(--soft); }
 #app .chip, #app .tool, #app .page-pick, #app .color-pages button, #app .tool-row button { min-height: 44px; }
 #app .foot { font-size: 12px; }
+.b6-board .b6-card { padding: 8px 14px; }
+.b6-podium { margin: 8px 0; }
+.b6-pod-medal { font-size: 20px; }
+.b6-pod-av { font-size: 32px; }
+.b6-pod.p1 .b6-pod-base { height: 46px; }
+.b6-pod.p2 .b6-pod-base { height: 34px; }
+.b6-pod.p3 .b6-pod-base { height: 26px; }
+.b6-pod-base { font-size: 20px; }
