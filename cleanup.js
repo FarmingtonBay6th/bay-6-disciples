@@ -120,6 +120,14 @@
     var j = journey(), pp = passport(), m = mine();
     var items = catalog(band);
     items.forEach(function (it) { it.done = isDone(it, j, pp, m); });
+    if (j.armor && j.armor.pass) {
+      var remainingArmor = items.filter(function (it) { return it.kind === "armor" && !it.done; });
+      if (remainingArmor.length) {
+        var credited = remainingArmor[remainingArmor.length - 1];
+        credited.done = true;
+        credited.title = "Armor of God \u00b7 2 Players";
+      }
+    }
     var done = items.filter(function (it) { return it.done; }).length;
     return { items: items, done: done, total: items.length, journey: j, passport: pp, mine: m };
   }
