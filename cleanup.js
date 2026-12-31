@@ -111,6 +111,7 @@
       if (it.id === "testimony" && pp.stamps && (pp.stamps["testimony-practice"] || pp.stamps.testimony)) return true;
       if (it.id === "connect" && pp.stamps && pp.stamps.connections) return true;
       if (it.id === "trace" && pp.stamps && pp.stamps.sequence) return true;
+      if (it.id === "vault" && ((pp.stamps && pp.stamps.disciples) || earned["act:disciples"])) return true;
       return !!earned["act:" + it.id];
     }
     return false;
@@ -228,7 +229,7 @@
       h("div", { class: "b6-grid" }, [
         tile("\ud83c\udfae", "Play", "Games & stories", function () { go(band, "all"); }),
         tile("\ud83c\udfa8", "Color", "Color a picture", function () { go(band, "color"); }),
-        tile("\ud83c\udfc6", "My Rewards", stones(p.journey) + " temple stones", function () { go(band, "rewards"); }),
+        tile("\ud83c\udfc6", "My Rewards", stones(p.journey) + (stones(p.journey) === 1 ? " temple stone" : " temple stones"), function () { go(band, "rewards"); }),
         tile("\ud83c\udfc5", "Disciples Board", "See your friends", function () { go(band, "board"); })
       ]),
       progressBar(p)
@@ -282,7 +283,7 @@
     main.append(h("h2", { class: "b6-h2", text: "Coloring" }));
     var cg = h("div", { class: "b6-play-grid" });
     cg.append(card("\ud83c\udfa8", "Color a Picture", pd + " of " + pages.length + " pages", pd, pages.length, function () { go(band, "color"); }));
-    cg.append(card("\ud83c\udf1f", "Sticker Scenes", null, 0, 0, function () { go(band, "stickers"); }));
+    if (BAND_ACTS[band].indexOf("stickers") < 0) cg.append(card("\ud83c\udf1f", "Sticker Scenes", null, 0, 0, function () { go(band, "stickers"); }));
     main.append(cg);
 
     var acts = p.items.filter(function (it) { return it.kind === "act"; });
@@ -733,8 +734,14 @@
     }
   }
   function addGameStrip(main, r) {
-    if (main.querySelector(".b6-strip")) return;
     var p = progress(r.band);
+    var existing = main.querySelector(".b6-strip-count");
+    if (existing) {
+      var label = "\u2b50 " + p.done + " of " + p.total;
+      if (existing.textContent !== label) existing.textContent = label;
+      return;
+    }
+    if (main.querySelector(".b6-strip")) return;
     var strip = h("div", { class: "b6-strip" }, [
       h("button", { type: "button", class: "b6-strip-home", onclick: function () { go(r.band); } }, ["\ud83c\udfe0 Home"]),
       h("span", { class: "b6-strip-count", text: "\u2b50 " + p.done + " of " + p.total })

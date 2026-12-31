@@ -125,3 +125,8 @@ body[data-dim="on"] .b6-brow.me, body[data-dim="on"] .b6-pod.me, body[data-dim="
 .b6-pod.p2 .b6-pod-base { height: 34px; }
 .b6-pod.p3 .b6-pod-base { height: 26px; }
 .b6-pod-base { font-size: 20px; }
+
+/* Larger tap targets for small kids, without changing the page layout. */
+.blank-btn { min-height: 44px; min-width: 44px; padding: 6px 10px; }
+
+.xw-cell { min-height: 36px; }
