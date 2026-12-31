@@ -579,6 +579,7 @@
         return fetch(base + "/api/board?" + qs, { credentials: "omit", cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("offline"); return r.json(); });
       });
     }).then(function (data) {
+      data = withoutTestProfiles(data);
       set("ward-board", data);
       drawBoard(body, data, a, false);
     }).catch(function () {
@@ -587,8 +588,14 @@
       else { body.replaceChildren(h("p", { class: "b6-muted center", text: "The board will load when the phone is online." })); }
     });
   }
+  var HIDDEN_TEST_PROFILE_IDS = ["2d8a71cf-80b8-4287-b909-3865d5a55162", "a5de257c-21ec-4605-9e1e-4723f34fbfb9"];
+  function withoutTestProfiles(data) {
+    if (!data || !Array.isArray(data.rows)) return data;
+    return Object.assign({}, data, { rows: data.rows.filter(function (r) { return !r || HIDDEN_TEST_PROFILE_IDS.indexOf(r.id) < 0; }) });
+  }
   function drawBoard(body, data, a, offline) {
     body.replaceChildren();
+    data = withoutTestProfiles(data);
     var rows = (data.rows || []).slice();
     var goal = Number(data.goal) || 150, lit = Number(data.lit) || 0;
     body.append(h("section", { class: "b6-card center" }, [
