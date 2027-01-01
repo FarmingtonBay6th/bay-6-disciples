@@ -130,3 +130,64 @@ body[data-dim="on"] .b6-brow.me, body[data-dim="on"] .b6-pod.me, body[data-dim="
 .blank-btn { min-height: 44px; min-width: 44px; padding: 6px 10px; }
 
 .xw-cell { min-height: 36px; }
+
+
+/* Visible age-group controls */
+.b6-age-switch { margin: 0 0 12px; padding: 10px; border: 2px solid #b8922a; border-radius: 22px; background: var(--card); }
+.b6-age-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0 2px 8px; color: var(--ink); }
+.b6-age-heading b { color: var(--blue); font-size: 17px; font-weight: 800; }
+.b6-age-heading span { color: var(--soft); font-size: 14px; overflow-wrap: anywhere; text-align: right; }
+.b6-age-segments { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+.b6-age-option { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 44px; min-height: 76px; padding: 7px 3px; border: 2px solid var(--line); border-radius: 15px; background: var(--bg); color: var(--ink); font: inherit; cursor: pointer; transition: none; }
+.b6-age-picture { font-size: 23px; line-height: 1.1; }
+.b6-age-option b { font-size: 16px; line-height: 1.15; font-weight: 800; white-space: nowrap; }
+.b6-age-group { font-size: 13px; line-height: 1.15; }
+.b6-age-option.on { background: #0b6e3d; border-color: #d4af37; color: #fff; box-shadow: 0 0 0 1px #0b6e3d; }
+.b6-age-check { position: absolute; top: 5px; right: 6px; width: 19px; height: 19px; display: grid; place-items: center; border-radius: 50%; background: #f1d36b; color: #1f2a22; font-size: 13px; font-weight: 900; }
+.b6-age-option:focus-visible, .b6-age-change:focus-visible { outline: 3px solid #b8922a; outline-offset: 1px; }
+.b6-current-age-wrap { margin: 8px 0; }
+.b6-current-age { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 5px 4px 12px; border: 2px solid #b8922a; border-radius: 18px; background: var(--card); color: var(--ink); }
+.b6-current-age-text { font-size: 16px; }
+.b6-current-age-text b { color: var(--blue); }
+.b6-age-change { flex: none; min-width: 72px; min-height: 44px; padding: 6px 14px; border: 2px solid #0b6e3d; border-radius: 999px; background: #0b6e3d; color: #fff; font-size: 16px; font-weight: 800; text-decoration: underline; cursor: pointer; }
+.b6-age-expanded[hidden] { display: none; }
+.b6-age-expanded .b6-age-switch { margin: 8px 0 0; }
+@media (max-width: 520px) {
+  .b6-main.b6-home .b6-hello { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 9px; margin-bottom: 10px; }
+  .b6-main.b6-home .b6-hello h1 { margin: 0; font-size: 25px; line-height: 1.2; }
+  .b6-main.b6-home .b6-hello p { margin: 0; font-size: 15px; }
+  .b6-main.b6-home .b6-start { min-height: 76px; padding: 10px 16px; margin-bottom: 10px; }
+  .b6-main.b6-home .b6-start-icon { font-size: 32px; }
+  .b6-main.b6-home .b6-start-text b { font-size: 23px; }
+  .b6-main.b6-home .b6-grid { gap: 10px; }
+  .b6-main.b6-home .b6-tile { min-height: 108px; padding: 8px; gap: 2px; }
+  .b6-main.b6-home .b6-tile-icon { font-size: 40px; }
+  .b6-main.b6-home .b6-tile-title { font-size: 19px; }
+  .b6-main.b6-home .b6-progress { margin-top: 10px; }
+}
+@media (max-width: 350px) {
+  .b6-age-switch { padding: 6px; }
+  .b6-age-option b { font-size: 14px; }
+}
+
+
+/* One consistent Back button at the top-left of every secondary screen */
+#app .b6-back, .b6-sheet .b6-back {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 48px; min-width: 112px; padding: 8px 18px; margin: 0 0 8px;
+  border-radius: 999px; border: 2px solid #0b6e3d; background: var(--card);
+  color: #0b6e3d; font-family: inherit; font-size: 18px; line-height: 1.2;
+  font-weight: 800; text-align: left; vertical-align: middle; cursor: pointer;
+}
+body[data-dim="on"] #app .b6-back, body[data-dim="on"] .b6-sheet .b6-back {
+  border-color: #d4af37; color: #f1d36b;
+}
+#app .b6-back:focus-visible, .b6-sheet .b6-back:focus-visible { outline: 3px solid #b8922a; outline-offset: 2px; }
+#app main > .back-btn, #app .vault-stage > .back-btn { display: none !important; }
+#app .b6-strip { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+#app .b6-strip .b6-back { margin: 0; }
+body.coloring-page #app .b6-strip { padding: 10px 12px 0; }
+.b6-sheet-top { display: flex; justify-content: flex-start; }
+.b6-sheet .b6-back { margin: 0; }
+body[data-dim="on"] .b6-age-heading b,
+body[data-dim="on"] .b6-current-age-text b { color: #f1d36b; }

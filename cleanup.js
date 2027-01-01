@@ -189,6 +189,116 @@
   function put(parent, kids) { kids.forEach(function (c) { if (c != null && c !== false) parent.append(c); }); }
   function avatarEmoji(a) { var f = AVATARS.filter(function (x) { return x[0] === a; })[0]; return f ? f[2] : "\u2b50"; }
 
+  // ---------- visible age-group switcher ----------
+  function validBand(b) { return BANDS.some(function (x) { return x.id === b; }); }
+  function bandInfo(b) { return BANDS.filter(function (x) { return x.id === b; })[0] || BANDS[0]; }
+  function profilePlayBand(p) {
+    if (!p) return null;
+    var saved = get("play-age:" + p.id, null);
+    if (saved && saved.profileBand === p.band && validBand(saved.band)) return saved.band;
+    return p.band;
+  }
+  function chooseAge(b, act) {
+    if (!validBand(b)) return;
+    var a = active();
+    var current = route();
+    if (a) set("play-age:" + a.id, { band: b, profileBand: a.band });
+    set("band", b);
+    boardState.band = b;
+    var target = "#/" + b + (act ? "/" + act : "");
+    if (activeLayer && (activeLayer.kind === "ages" || activeLayer.kind === "inline")) {
+      var layer = activeLayer;
+      if (location.hash === target) {
+        navigateBack();
+        return;
+      }
+      activeLayer = null;
+      layer.close(false);
+      replaceRoute(target);
+      return;
+    }
+    if (current.band === b && current.act === (act || "")) {
+      force = true;
+      rerender();
+    } else {
+      go(b, act || "");
+    }
+  }
+  var focusAge = null;
+  function ageControl(band, act) {
+    var a = active();
+    var segments = h("div", { class: "b6-age-segments", role: "group", "aria-label": a ? "Change age group for " + a.name.split(" ")[0] : "Change age group" });
+    BANDS.forEach(function (b) {
+      var on = b.id === band;
+      segments.append(h("button", {
+        type: "button",
+        class: "b6-age-option" + (on ? " on" : ""),
+        "data-age": b.id,
+        "aria-pressed": on ? "true" : "false",
+        "aria-label": "Ages " + b.ages + ", " + b.label + (on ? ", current age group" : ""),
+        onclick: function () {
+          focusAge = b.id;
+          chooseAge(b.id, act);
+          // If navigation did not rerender, clear the focus request later.
+          setTimeout(restoreAgeFocus, 150);
+        }
+      }, [
+        h("span", { class: "b6-age-picture", "aria-hidden": "true", text: b.icon }),
+        h("b", { text: "Ages " + b.ages }),
+        h("span", { class: "b6-age-group", text: b.label }),
+        on ? h("span", { class: "b6-age-check", "aria-hidden": "true", text: "\u2713" }) : null
+      ]));
+    });
+    return h("section", { class: "b6-age-switch" }, [
+      h("div", { class: "b6-age-heading" }, [
+        h("b", { text: "Change age group" }),
+        h("span", { text: a ? "For " + a.name.split(" ")[0] : "Tap an age" })
+      ]),
+      segments
+    ]);
+  }
+  function restoreAgeFocus() {
+    if (!focusAge) return;
+    var el = document.querySelector('.b6-age-option[data-age="' + focusAge + '"]');
+    focusAge = null;
+    if (el) el.focus({ preventScroll: true });
+  }
+  function currentAgeBar(band, act) {
+    var b = bandInfo(band);
+    var wrap = h("div", { class: "b6-current-age-wrap" });
+    var panel = h("div", { class: "b6-age-expanded", hidden: true });
+    function collapse() {
+      panel.hidden = true;
+      panel.replaceChildren();
+      change.setAttribute("aria-expanded", "false");
+    }
+    var change = h("button", {
+      type: "button", class: "b6-age-change", "aria-expanded": "false",
+      "aria-label": "Change age group", text: "Change",
+      onclick: function () {
+        if (!panel.hidden) {
+          if (activeLayer && activeLayer.element === wrap) navigateBack();
+          else collapse();
+          return;
+        }
+        panel.hidden = false;
+        change.setAttribute("aria-expanded", "true");
+        panel.replaceChildren(ageControl(band, act));
+        syncNavForClick();
+        pushLayer("inline", collapse, wrap);
+      }
+    });
+    wrap.append(h("div", { class: "b6-current-age" }, [
+      h("span", { class: "b6-current-age-text" }, [
+        h("span", { "aria-hidden": "true", text: b.icon + " " }),
+        h("b", { text: "Ages " + b.ages }),
+        h("span", { text: " \u00b7 " + b.label })
+      ]),
+      change
+    ]), panel);
+    return wrap;
+  }
+
   // ---------- screens ----------
   function tile(icon, title, sub, onclick, cls) {
     return h("button", { type: "button", class: "b6-tile " + (cls || ""), onclick: onclick }, [
@@ -224,6 +334,7 @@
         h("h1", { text: a ? "Hi, " + a.name.split(" ")[0] + "!" : "Hi, friend!" }),
         h("p", { text: "Let\u2019s learn about Jesus Christ." })
       ]),
+      ageControl(band, ""),
       h("button", { type: "button", class: "b6-start", onclick: function () { openItem(band, nx); } }, [
         h("span", { class: "b6-start-icon", "aria-hidden": "true", text: "\u25b6\ufe0f" }),
         h("span", { class: "b6-start-text" }, [
@@ -251,15 +362,128 @@
     go(band, r[0], r[1]);
   }
 
+  // ---------- consistent back navigation ----------
+  var navIndex = 0;
+  var layerSeq = 0;
+  var activeLayer = null;
+  var backPending = false;
+  var backTimer = null;
+
+  function currentNav() {
+    return history.state && typeof history.state === "object" ? history.state.b6Nav : null;
+  }
+  function navData(idx, layer) {
+    var st = history.state && typeof history.state === "object" && !Array.isArray(history.state) ? Object.assign({}, history.state) : {};
+    st.b6Nav = { idx: idx, layer: layer || null };
+    return st;
+  }
+  function parentRoute(r) {
+    var base = "#/" + r.band;
+    if (!r.act || r.act === "all" || r.act === "rewards" || r.act === "board" || r.act === "color") return r.act ? base : "";
+    if (r.act === "join" || r.act === "profile") return base + "/board";
+    if (r.act === "cards" || r.act === "passport") return base + "/rewards";
+    if (r.act === "stickers") return base + "/color";
+    if (r.act === "quests" && r.extra) return base + "/quests";
+    return base + "/all";
+  }
+  function replaceRoute(target) {
+    var old = location.href;
+    history.replaceState(navData(navIndex, null), "", target);
+    window.dispatchEvent(new HashChangeEvent("hashchange", { oldURL: old, newURL: location.href }));
+  }
+  function navigateBack() {
+    syncNavForClick();
+    if (backPending) return;
+    if (navIndex > 0) {
+      backPending = true;
+      clearTimeout(backTimer);
+      backTimer = setTimeout(function () { backPending = false; }, 1000);
+      history.back();
+      return;
+    }
+    if (activeLayer) {
+      var l = activeLayer;
+      activeLayer = null;
+      l.close(false);
+      return;
+    }
+    var parent = parentRoute(route());
+    if (parent) replaceRoute(parent);
+  }
+  function pushLayer(kind, close, element) {
+    navIndex++;
+    var id = Date.now().toString(36) + "-" + (++layerSeq);
+    activeLayer = { id: id, kind: kind, close: close, element: element || null, hash: location.hash };
+    history.pushState(navData(navIndex, id), "", location.href);
+  }
+  function syncNavForClick() {
+    // A click can happen before the hashchange task for a newly opened screen.
+    if (!currentNav()) {
+      navIndex++;
+      history.replaceState(navData(navIndex, null), "");
+    }
+  }
+  function syncHistory() {
+    var previous = navIndex;
+    var st = currentNav();
+    if (!st) {
+      navIndex++;
+      history.replaceState(navData(navIndex, null), "");
+      st = currentNav();
+    } else {
+      navIndex = st.idx;
+    }
+    if (activeLayer && activeLayer.id !== st.layer) {
+      var l = activeLayer;
+      activeLayer = null;
+      l.close(location.hash !== l.hash);
+    }
+  }
+  function initHistory() {
+    var st = currentNav();
+    if (st && typeof st.idx === "number") {
+      navIndex = st.idx;
+      // Overlays are not restored after a reload; return to the screen underneath.
+      if (st.layer && navIndex > 0) {
+        history.back();
+      }
+    } else {
+      navIndex = 0;
+      var r = route();
+      var parent = parentRoute(r);
+      if (parent) {
+        var target = location.href;
+        history.replaceState(navData(0, null), "", parent);
+        navIndex = 1;
+        history.pushState(navData(1, null), "", target);
+      } else {
+        history.replaceState(navData(0, null), "");
+      }
+    }
+    window.addEventListener("popstate", function () {
+      var previous = navIndex;
+      backPending = false;
+      clearTimeout(backTimer);
+      syncHistory();
+      var st = currentNav();
+      if (st && st.layer && !activeLayer && navIndex < previous && navIndex > 0) {
+        // Skip an overlay entry whose overlay no longer exists.
+        history.back();
+      }
+      setTimeout(rerender, 0);
+    }, true);
+    window.addEventListener("hashchange", function () { syncHistory(); }, true);
+  }
+
   function backBtn(band, to, label) {
-    return h("button", { type: "button", class: "b6-back", onclick: function () { go(band, to || ""); } }, [h("span", { "aria-hidden": "true", text: "\u2039" }), " " + (label || "Home")]);
+    return h("button", { type: "button", class: "b6-back", "aria-label": "Back", onclick: navigateBack }, [h("span", { "aria-hidden": "true", text: "\u2190" }), " Back"]);
   }
 
   function renderPlay(main, band) {
     var p = progress(band);
     main.replaceChildren();
     main.classList.add("b6-main");
-    main.append(backBtn(band), h("h1", { class: "b6-h1", text: "Pick something to play" }), progressBar(p));
+    main.append(backBtn(band), h("h1", { class: "b6-h1", text: "Pick something to play" }), currentAgeBar(band, "all"), progressBar(p));
     function card(icon, title, sub, done, total, onclick) {
       return h("button", { type: "button", class: "b6-play" + (total && done >= total ? " done" : ""), onclick: onclick }, [
         h("span", { class: "b6-play-icon", "aria-hidden": "true", text: icon }),
@@ -425,7 +649,7 @@
     var cards = cardCount(j);
     main.replaceChildren();
     main.classList.add("b6-main");
-    main.append(backBtn(band), h("h1", { class: "b6-h1", text: a ? a.name.split(" ")[0] + "\u2019s Rewards" : "My Rewards" }));
+    main.append(backBtn(band), h("h1", { class: "b6-h1", text: a ? a.name.split(" ")[0] + "\u2019s Rewards" : "My Rewards" }), currentAgeBar(band, "rewards"));
     if (!a) main.append(h("button", { type: "button", class: "b6-btn gold", text: "Add my first name to save rewards", onclick: function () { go(band, "join"); } }));
     var pct = p.total ? Math.round((p.done / p.total) * 100) : 0;
     main.append(h("section", { class: "b6-card" }, [
@@ -467,7 +691,9 @@
     all.profiles.forEach(function (p) {
       row.append(h("button", { type: "button", class: "b6-sib" + (p.id === all.activeId ? " on" : ""), onclick: function () {
         all.activeId = p.id; set("ward-profiles", all);
-        if (p.band && p.band !== band) go(p.band, route().act); else { force = true; rerender(); }
+        var playBand = profilePlayBand(p);
+        if (playBand) boardState.band = playBand;
+        if (playBand && playBand !== band) go(playBand, route().act); else { force = true; rerender(); }
       } }, [h("span", { "aria-hidden": "true", text: avatarEmoji(p.avatar) }), " " + p.name.split(" ")[0]]));
     });
     row.append(h("button", { type: "button", class: "b6-sib add", text: "+ Add", onclick: function () { go(band, "join", "new"); } }));
@@ -526,6 +752,7 @@
         all.profiles = all.profiles.filter(function (x) { return x.id !== rec.id; }).concat([rec]).slice(-8);
         all.activeId = rec.id;
         set("ward-profiles", all);
+        if (a) set("play-age:" + rec.id, { band: pick.band, profileBand: pick.band });
         status.textContent = "Welcome, " + name.split(" ")[0] + "!";
         post("/api/profile", { id: rec.id, token: rec.token, name: rec.name, avatar: rec.avatar, band: rec.band }).then(function (res) {
           var cur = profiles();
@@ -655,16 +882,26 @@
   // ---------- age picker ----------
   function openAges(band) {
     var old = document.querySelector(".b6-sheet");
-    if (old) old.remove();
-    var sheet = h("div", { class: "b6-sheet", role: "dialog", "aria-label": "Choose your age" }, [
-      h("div", { class: "b6-sheet-card" }, [h("h2", { class: "b6-h2", text: "How old are you?" })].concat(BANDS.map(function (b) {
-        return h("button", { type: "button", class: "b6-age big" + (b.id === band ? " on" : ""), onclick: function () { sheet.remove(); set("band", b.id); go(b.id); } }, [
+    if (old) return;
+    var sheet = h("div", { class: "b6-sheet", role: "dialog", "aria-modal": "true", "aria-label": "Choose your age" }, [
+      h("div", { class: "b6-sheet-card" }, [
+        h("div", { class: "b6-sheet-top" }, [
+          h("button", { type: "button", class: "b6-back", "aria-label": "Back", onclick: function () { navigateBack(); } }, [
+            h("span", { "aria-hidden": "true", text: "\u2190" }), " Back"
+          ])
+        ]),
+        h("h2", { class: "b6-h2", text: "How old are you?" })
+      ].concat(BANDS.map(function (b) {
+        return h("button", { type: "button", class: "b6-age big" + (b.id === band ? " on" : ""), onclick: function () { chooseAge(b.id, ""); } }, [
           h("span", { "aria-hidden": "true", text: b.icon }), h("b", { text: "Ages " + b.ages }), h("span", { text: b.label })
         ]);
-      })).concat([h("button", { type: "button", class: "b6-btn plain", text: "Close", onclick: function () { sheet.remove(); } })]))
+      })))
     ]);
-    sheet.addEventListener("click", function (e) { if (e.target === sheet) sheet.remove(); });
+    sheet.addEventListener("click", function (e) { if (e.target === sheet) navigateBack(); });
     document.body.append(sheet);
+    syncNavForClick();
+    pushLayer("ages", function () { sheet.remove(); }, sheet);
+    sheet.querySelector(".b6-back").focus({ preventScroll: true });
   }
 
   // ---------- chrome ----------
@@ -714,6 +951,38 @@
     }
   }
 
+  function decorateNavigation(main, r) {
+    var vaultBack = main.querySelector(".vault-stage > .back-btn");
+    if (vaultBack) {
+      if (!vaultBack.dataset.b6nested) {
+        vaultBack.dataset.b6nested = "1";
+        vaultBack.classList.add("b6-nested-back");
+        if (!activeLayer) {
+          syncNavForClick();
+          pushLayer("vault", function (leftScreen) {
+            if (!leftScreen && vaultBack.isConnected) vaultBack.click();
+          }, vaultBack);
+        }
+      }
+    }
+    // Convert any generic close controls, without changing letters or marks used inside games.
+    document.querySelectorAll("#app button").forEach(function (btn) {
+      if (btn.classList.contains("b6-back") || btn.closest(".xw-keyboard, .word-keyboard, .keyboard, .xw-cell, .armor-cell, .sheep-cell")) return;
+      var text = (btn.textContent || "").trim();
+      var aria = (btn.getAttribute("aria-label") || "").trim();
+      var isClose = /^(close|dismiss|exit)(\s|$)/i.test(aria) ||
+        (/^(✕|✖|×|✗|✘|❌)$/.test(text) && (btn.classList.contains("close") || /close|dismiss/i.test(btn.className))) ||
+        /^(close|✕|✖)$/i.test(text);
+      if (isClose && !btn.dataset.b6close) {
+        btn.dataset.b6close = "1";
+        btn.textContent = "\u2190 Back";
+        btn.setAttribute("aria-label", "Back");
+        btn.classList.add("b6-back");
+      }
+    });
+  }
+
+  var mainNavigationReady = false;
   var busy = false;
   var force = false;
   var observer = null;
@@ -722,6 +991,10 @@
     busy = true;
     if (observer) observer.disconnect();
     try {
+      if (mainNavigationReady) {
+        var m = document.querySelector("#app main.main");
+        if (m) decorateNavigation(m, route());
+      }
       var r = route();
       var main = document.querySelector("#app main.main");
       if (!main) return;
@@ -731,6 +1004,7 @@
       force = false;
       if (OURS[r.act]) {
         main.dataset.b6sig = sig;
+        main.classList.toggle("b6-home", r.act === "");
         if (r.act === "") renderHome(main, r.band);
         else if (r.act === "all") renderPlay(main, r.band);
         else if (r.act === "rewards") renderRewards(main, r.band);
@@ -740,6 +1014,7 @@
         window.scrollTo(0, 0);
       } else {
         main.classList.remove("b6-main");
+        main.classList.remove("b6-home");
         addGameStrip(main, r);
       }
     } finally {
@@ -758,7 +1033,7 @@
     }
     if (main.querySelector(".b6-strip")) return;
     var strip = h("div", { class: "b6-strip" }, [
-      h("button", { type: "button", class: "b6-strip-home", onclick: function () { go(r.band); } }, ["\ud83c\udfe0 Home"]),
+      backBtn(r.band),
       h("span", { class: "b6-strip-count", text: "\u2b50 " + p.done + " of " + p.total })
     ]);
     main.insertBefore(strip, main.firstChild);
@@ -766,6 +1041,22 @@
 
   function start() {
     recordVisit();
+    initHistory();
+    mainNavigationReady = true;
+    document.addEventListener("click", function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest("#app main > .back-btn, #app .victory-card button") : null;
+      if (btn && (btn.matches("main > .back-btn") || (btn.textContent || "").trim() === "Back to Play")) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        navigateBack();
+      }
+    }, true);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && activeLayer) {
+        e.preventDefault();
+        navigateBack();
+      }
+    });
     var app = document.getElementById("app");
     if (!app) return;
     observer = new MutationObserver(function () { rerender(); });
