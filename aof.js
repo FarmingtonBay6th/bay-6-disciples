@@ -99,33 +99,12 @@
     return idx;
   }
 
-  // ---------- read aloud (only when tapped) ----------
-  var canSpeak = typeof window.speechSynthesis !== "undefined" && typeof window.SpeechSynthesisUtterance !== "undefined";
-  function stopSpeak() { if (canSpeak) { try { window.speechSynthesis.cancel(); } catch (e) {} } }
-  function listenBtn(text, label) {
-    if (!canSpeak) return null;
-    var btn = h("button", { type: "button", class: "aof-listen", "aria-pressed": "false" }, [h("span", { "aria-hidden": "true", text: "\ud83d\udd0a" }), h("span", { class: "aof-listen-label", text: label || "Listen" })]);
-    btn.addEventListener("click", function () {
-      var speaking = btn.getAttribute("aria-pressed") === "true";
-      stopSpeak();
-      if (speaking) { setListen(btn, false); return; }
-      try {
-        var u = new SpeechSynthesisUtterance(text.replace(/\u2014/g, ", "));
-        u.lang = "en-US"; u.rate = 0.85; u.pitch = 1;
-        u.onend = function () { setListen(btn, false); };
-        u.onerror = function () { setListen(btn, false); };
-        setListen(btn, true);
-        window.speechSynthesis.speak(u);
-      } catch (e) { setListen(btn, false); }
-    });
-    return btn;
+  // ---------- read aloud (only when tapped) · pre-recorded girl's voice ----------
+  function stopSpeak() { if (window.B6Voice) window.B6Voice.stop(); }
+  function listenBtn(ids, fallbackText) {
+    if (!window.B6Voice) return null;
+    return window.B6Voice.controls(typeof ids === "string" ? [ids] : ids, fallbackText);
   }
-  function setListen(btn, on) {
-    btn.setAttribute("aria-pressed", on ? "true" : "false");
-    var l = btn.querySelector(".aof-listen-label");
-    if (l) l.textContent = on ? "Stop" : "Listen";
-  }
-  window.addEventListener("hashchange", stopSpeak);
 
   // ---------- gentle celebration ----------
   function sparkle(target) {
@@ -292,7 +271,7 @@
     var card = h("section", { class: "aof-learn" }, [
       h("p", { class: "b6-kicker", text: "Article of Faith " + n }),
       h("p", { class: "aof-learn-text", text: a.text }),
-      listenBtn(a.text, "Listen"),
+      listenBtn(["aof-" + n, "aof-" + n + "-meaning-" + band], a.text + " " + (a.meaning[band] || a.meaning.primary)),
       h("div", { class: "aof-meaning" }, [
         h("b", { text: "What it means" }),
         h("p", { text: a.meaning[band] || a.meaning.primary })
@@ -636,7 +615,7 @@
         draw();
         if (nextIdx() == null) finish();
       } }),
-      listenBtn(a.text, "Listen")
+      listenBtn("aof-" + n, a.text)
     ]);
     area.append(progress, text, form, help, feedback);
     draw();

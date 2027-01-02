@@ -1,0 +1,6 @@
+/* Natural narration controls */
+.b6n-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin: 10px 0; }
+.b6n-stop { min-height: 48px; padding: 8px 18px; border-radius: 999px; border: 2px solid #0b6e3d; background: #fff; color: #0b6e3d; font: inherit; font-size: 17px; font-weight: 800; cursor: pointer; }
+.b6n-stop[hidden] { display: none; }
+body[data-dim="on"] .b6n-stop { background: #1b2c22; color: #bfe3cc; border-color: #bfe3cc; }
+.b6-story .b6n-controls { margin-top: 6px; }

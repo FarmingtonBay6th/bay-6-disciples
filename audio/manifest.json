@@ -1,0 +1,549 @@
+{
+ "voice": {
+  "name": "Cherry Twinkle - Bubbly and Sweet",
+  "id": "XJ2fW4ybq7HouelYYGcL",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.85,
+   "similarity_boost": 0.8,
+   "style": 0,
+   "use_speaker_boost": true,
+   "speed": 0.92
+  },
+  "format": "mp3_44100_64"
+ },
+ "items": {
+  "aof-1": {
+   "girl": "audio/girl/aof-1.mp3",
+   "text": "We believe in God, the Eternal Father, and in His Son, Jesus Christ, and in the Holy Ghost."
+  },
+  "aof-2": {
+   "girl": "audio/girl/aof-2.mp3",
+   "text": "We believe that men will be punished for their own sins, and not for Adam’s transgression."
+  },
+  "aof-3": {
+   "girl": "audio/girl/aof-3.mp3",
+   "text": "We believe that through the Atonement of Christ, all mankind may be saved, by obedience to the laws and ordinances of the Gospel."
+  },
+  "aof-4": {
+   "girl": "audio/girl/aof-4.mp3",
+   "text": "We believe that the first principles and ordinances of the Gospel are: first, Faith in the Lord Jesus Christ; second, Repentance; third, Baptism by immersion for the remission of sins; fourth, Laying on of hands for the gift of the Holy Ghost."
+  },
+  "aof-5": {
+   "girl": "audio/girl/aof-5.mp3",
+   "text": "We believe that a man must be called of God, by prophecy, and by the laying on of hands by those who are in authority, to preach the Gospel and administer in the ordinances thereof."
+  },
+  "aof-6": {
+   "girl": "audio/girl/aof-6.mp3",
+   "text": "We believe in the same organization that existed in the Primitive Church, namely, apostles, prophets, pastors, teachers, evangelists, and so forth."
+  },
+  "aof-7": {
+   "girl": "audio/girl/aof-7.mp3",
+   "text": "We believe in the gift of tongues, prophecy, revelation, visions, healing, interpretation of tongues, and so forth."
+  },
+  "aof-8": {
+   "girl": "audio/girl/aof-8.mp3",
+   "text": "We believe the Bible to be the word of God as far as it is translated correctly; we also believe the Book of Mormon to be the word of God."
+  },
+  "aof-9": {
+   "girl": "audio/girl/aof-9.mp3",
+   "text": "We believe all that God has revealed, all that He does now reveal, and we believe that He will yet reveal many great and important things pertaining to the Kingdom of God."
+  },
+  "aof-10": {
+   "girl": "audio/girl/aof-10.mp3",
+   "text": "We believe in the literal gathering of Israel and in the restoration of the Ten Tribes; that Zion (the New Jerusalem) will be built upon the American continent; that Christ will reign personally upon the earth; and, that the earth will be renewed and receive its paradisiacal glory."
+  },
+  "aof-11": {
+   "girl": "audio/girl/aof-11.mp3",
+   "text": "We claim the privilege of worshiping Almighty God according to the dictates of our own conscience, and allow all men the same privilege, let them worship how, where, or what they may."
+  },
+  "aof-12": {
+   "girl": "audio/girl/aof-12.mp3",
+   "text": "We believe in being subject to kings, presidents, rulers, and magistrates, in obeying, honoring, and sustaining the law."
+  },
+  "aof-13": {
+   "girl": "audio/girl/aof-13.mp3",
+   "text": "We believe in being honest, true, chaste, benevolent, virtuous, and in doing good to all men; indeed, we may say that we follow the admonition of Paul, We believe all things, we hope all things, we have endured many things, and hope to be able to endure all things. If there is anything virtuous, lovely, or of good report or praiseworthy, we seek after these things."
+  },
+  "aof-1-meaning-primary": {
+   "girl": "audio/girl/aof-1-meaning-primary.mp3",
+   "text": "We believe in God, the Eternal Father, in His Son Jesus Christ, and in the Holy Ghost. They love us and work together."
+  },
+  "aof-2-meaning-primary": {
+   "girl": "audio/girl/aof-2-meaning-primary.mp3",
+   "text": "Each person is responsible for his or her own sins. We are not punished for Adam’s transgression."
+  },
+  "aof-3-meaning-primary": {
+   "girl": "audio/girl/aof-3-meaning-primary.mp3",
+   "text": "Through the Atonement of Jesus Christ, all mankind may be saved by obeying the laws and ordinances of the Gospel."
+  },
+  "aof-4-meaning-primary": {
+   "girl": "audio/girl/aof-4-meaning-primary.mp3",
+   "text": "First, faith in the Lord Jesus Christ. Second, repentance. Third, baptism by immersion for the remission of sins. Fourth, laying on of hands for the gift of the Holy Ghost."
+  },
+  "aof-5-meaning-primary": {
+   "girl": "audio/girl/aof-5-meaning-primary.mp3",
+   "text": "A person must be called of God, by prophecy and by the laying on of hands by those who have authority, to preach the Gospel and perform its ordinances."
+  },
+  "aof-6-meaning-primary": {
+   "girl": "audio/girl/aof-6-meaning-primary.mp3",
+   "text": "The Lord’s Church today has the same organization as the early Church, including apostles and prophets."
+  },
+  "aof-7-meaning-primary": {
+   "girl": "audio/girl/aof-7-meaning-primary.mp3",
+   "text": "God gives spiritual gifts, such as tongues, prophecy, revelation, visions, healing, and interpretation of tongues."
+  },
+  "aof-8-meaning-primary": {
+   "girl": "audio/girl/aof-8-meaning-primary.mp3",
+   "text": "The Bible is the word of God as far as it is translated correctly, and the Book of Mormon is the word of God."
+  },
+  "aof-9-meaning-primary": {
+   "girl": "audio/girl/aof-9-meaning-primary.mp3",
+   "text": "God has revealed His word, He still reveals it now, and He will yet reveal many great and important things about His Kingdom."
+  },
+  "aof-10-meaning-primary": {
+   "girl": "audio/girl/aof-10-meaning-primary.mp3",
+   "text": "Israel will be gathered and the Ten Tribes restored. Zion will be built on the American continent. Christ will reign personally on the earth, and the earth will be renewed."
+  },
+  "aof-11-meaning-primary": {
+   "girl": "audio/girl/aof-11-meaning-primary.mp3",
+   "text": "We may worship Almighty God as our conscience guides us, and we allow everyone else the same privilege."
+  },
+  "aof-12-meaning-primary": {
+   "girl": "audio/girl/aof-12-meaning-primary.mp3",
+   "text": "We are subject to leaders such as kings, presidents, rulers, and magistrates, and we obey, honor, and sustain the law."
+  },
+  "aof-13-meaning-primary": {
+   "girl": "audio/girl/aof-13-meaning-primary.mp3",
+   "text": "We try to be honest, true, chaste, benevolent, and virtuous, and to do good to all people. We seek after things that are virtuous, lovely, or praiseworthy."
+  },
+  "aof-1-meaning-little": {
+   "girl": "audio/girl/aof-1-meaning-little.mp3",
+   "text": "We believe in Heavenly Father, in His Son Jesus Christ, and in the Holy Ghost."
+  },
+  "aof-2-meaning-little": {
+   "girl": "audio/girl/aof-2-meaning-little.mp3",
+   "text": "We are responsible for our own choices, not for what Adam did."
+  },
+  "aof-3-meaning-little": {
+   "girl": "audio/girl/aof-3-meaning-little.mp3",
+   "text": "Because of Jesus Christ’s Atonement, everyone can be saved by obeying the gospel."
+  },
+  "aof-4-meaning-little": {
+   "girl": "audio/girl/aof-4-meaning-little.mp3",
+   "text": "Have faith in Jesus, repent, be baptized, and receive the Holy Ghost."
+  },
+  "aof-5-meaning-little": {
+   "girl": "audio/girl/aof-5-meaning-little.mp3",
+   "text": "God calls people to preach the gospel and give ordinances."
+  },
+  "aof-6-meaning-little": {
+   "girl": "audio/girl/aof-6-meaning-little.mp3",
+   "text": "Jesus’s Church today has apostles and prophets, like His Church long ago."
+  },
+  "aof-7-meaning-little": {
+   "girl": "audio/girl/aof-7-meaning-little.mp3",
+   "text": "Heavenly Father gives good gifts, like healing and revelation."
+  },
+  "aof-8-meaning-little": {
+   "girl": "audio/girl/aof-8-meaning-little.mp3",
+   "text": "The Bible and the Book of Mormon are the word of God."
+  },
+  "aof-9-meaning-little": {
+   "girl": "audio/girl/aof-9-meaning-little.mp3",
+   "text": "God has spoken, He still speaks, and He will tell us more."
+  },
+  "aof-10-meaning-little": {
+   "girl": "audio/girl/aof-10-meaning-little.mp3",
+   "text": "Israel will be gathered, Jesus will reign on the earth, and the earth will be beautiful again."
+  },
+  "aof-11-meaning-little": {
+   "girl": "audio/girl/aof-11-meaning-little.mp3",
+   "text": "We can worship God, and we let others worship too."
+  },
+  "aof-12-meaning-little": {
+   "girl": "audio/girl/aof-12-meaning-little.mp3",
+   "text": "We obey, honor, and sustain the law."
+  },
+  "aof-13-meaning-little": {
+   "girl": "audio/girl/aof-13-meaning-little.mp3",
+   "text": "Be honest, kind, and good to everyone. Look for good things."
+  },
+  "aof-1-meaning-youth": {
+   "girl": "audio/girl/aof-1-meaning-youth.mp3",
+   "text": "We believe in the Godhead: God the Eternal Father, His Son Jesus Christ, and the Holy Ghost."
+  },
+  "aof-2-meaning-youth": {
+   "girl": "audio/girl/aof-2-meaning-youth.mp3",
+   "text": "We are accountable for our own sins, not for Adam’s transgression. The Atonement of Jesus Christ answers the Fall."
+  },
+  "aof-3-meaning-youth": {
+   "girl": "audio/girl/aof-3-meaning-youth.mp3",
+   "text": "Salvation comes through the Atonement of Jesus Christ, as we obey the laws and ordinances of the Gospel."
+  },
+  "aof-4-meaning-youth": {
+   "girl": "audio/girl/aof-4-meaning-youth.mp3",
+   "text": "The first principles and ordinances are faith in the Lord Jesus Christ, repentance, baptism by immersion for the remission of sins, and laying on of hands for the gift of the Holy Ghost."
+  },
+  "aof-5-meaning-youth": {
+   "girl": "audio/girl/aof-5-meaning-youth.mp3",
+   "text": "Those who preach the Gospel and administer its ordinances must be called of God by prophecy and by the laying on of hands by those in authority."
+  },
+  "aof-6-meaning-youth": {
+   "girl": "audio/girl/aof-6-meaning-youth.mp3",
+   "text": "The restored Church has the same organization that existed in the Primitive Church, including apostles and prophets."
+  },
+  "aof-7-meaning-youth": {
+   "girl": "audio/girl/aof-7-meaning-youth.mp3",
+   "text": "God gives gifts of the Spirit, including tongues, prophecy, revelation, visions, healing, and interpretation of tongues."
+  },
+  "aof-8-meaning-youth": {
+   "girl": "audio/girl/aof-8-meaning-youth.mp3",
+   "text": "We believe the Bible to be the word of God as far as it is translated correctly, and the Book of Mormon to be the word of God."
+  },
+  "aof-9-meaning-youth": {
+   "girl": "audio/girl/aof-9-meaning-youth.mp3",
+   "text": "God has revealed, He does now reveal, and He will yet reveal many great and important things pertaining to the Kingdom of God."
+  },
+  "aof-10-meaning-youth": {
+   "girl": "audio/girl/aof-10-meaning-youth.mp3",
+   "text": "Israel will be gathered and the Ten Tribes restored. Zion, the New Jerusalem, will be built on the American continent. Christ will reign personally upon the earth, and the earth will receive its paradisiacal glory."
+  },
+  "aof-11-meaning-youth": {
+   "girl": "audio/girl/aof-11-meaning-youth.mp3",
+   "text": "We claim the privilege of worshiping Almighty God according to our own conscience, and we allow all people the same privilege, however, wherever, or whatever they worship."
+  },
+  "aof-12-meaning-youth": {
+   "girl": "audio/girl/aof-12-meaning-youth.mp3",
+   "text": "We believe in being subject to kings, presidents, rulers, and magistrates, and in obeying, honoring, and sustaining the law."
+  },
+  "aof-13-meaning-youth": {
+   "girl": "audio/girl/aof-13-meaning-youth.mp3",
+   "text": "We believe in being honest, true, chaste, benevolent, virtuous, and in doing good to all. Like Paul, we seek after anything virtuous, lovely, or of good report or praiseworthy."
+  },
+  "story-creation-little": {
+   "girl": "audio/girl/story-creation-little.mp3",
+   "text": "Jesus Made the World. Jesus helped make the earth, the sky, the animals, and you. Everything He made shows His love."
+  },
+  "story-creation-primary": {
+   "girl": "audio/girl/story-creation-primary.mp3",
+   "text": "Jesus Made the World. Under the direction of Heavenly Father, Jesus Christ created the heavens and the earth. John wrote, \"All things were made by him.\""
+  },
+  "story-creation-youth": {
+   "girl": "audio/girl/story-creation-youth.mp3",
+   "text": "Jesus Made the World. Jesus Christ is the Creator. Under the Father's direction He made the heavens and the earth, and He sustains all that He made."
+  },
+  "story-prophets-little": {
+   "girl": "audio/girl/story-prophets-little.mp3",
+   "text": "Prophets Told About Jesus. Long ago, prophets told the people that a Savior would come. The Savior is Jesus Christ."
+  },
+  "story-prophets-primary": {
+   "girl": "audio/girl/story-prophets-primary.mp3",
+   "text": "Prophets Told About Jesus. Old Testament prophets like Isaiah promised that a Savior would come. Isaiah called Him \"The Prince of Peace.\""
+  },
+  "story-prophets-youth": {
+   "girl": "audio/girl/story-prophets-youth.mp3",
+   "text": "Prophets Told About Jesus. Prophets from Adam to Malachi testified that the Messiah would come. Isaiah foretold, \"Unto us a child is born... and his name shall be called Wonderful, Counsellor, The mighty God.\""
+  },
+  "story-mary-little": {
+   "girl": "audio/girl/story-mary-little.mp3",
+   "text": "Mary Hears Good News. An angel named Gabriel visited Mary. He said she would be the mother of Jesus. Mary said yes to Heavenly Father."
+  },
+  "story-mary-primary": {
+   "girl": "audio/girl/story-mary-primary.mp3",
+   "text": "Mary Hears Good News. The angel Gabriel told Mary she would be the mother of the Son of God. Mary answered, \"Be it unto me according to thy word.\""
+  },
+  "story-mary-youth": {
+   "girl": "audio/girl/story-mary-youth.mp3",
+   "text": "Mary Hears Good News. Gabriel announced to Mary that she would bear the Son of God. Her humble answer, \"Behold the handmaid of the Lord,\" shows willing faith."
+  },
+  "story-bethlehem-little": {
+   "girl": "audio/girl/story-bethlehem-little.mp3",
+   "text": "Jesus Is Born. Jesus was born in Bethlehem. Mary wrapped Him in cloth and laid Him in a manger."
+  },
+  "story-bethlehem-primary": {
+   "girl": "audio/girl/story-bethlehem-primary.mp3",
+   "text": "Jesus Is Born. Jesus was born in Bethlehem. An angel told the shepherds, \"Unto you is born this day... a Saviour, which is Christ the Lord.\""
+  },
+  "story-bethlehem-youth": {
+   "girl": "audio/girl/story-bethlehem-youth.mp3",
+   "text": "Jesus Is Born. The Savior of the world was born in a stable in Bethlehem and laid in a manger. Angels announced the good news to shepherds."
+  },
+  "story-shepherds-little": {
+   "girl": "audio/girl/story-shepherds-little.mp3",
+   "text": "Shepherds Visit Jesus. Shepherds heard angels sing. They hurried to find baby Jesus and were so happy."
+  },
+  "story-shepherds-primary": {
+   "girl": "audio/girl/story-shepherds-primary.mp3",
+   "text": "Shepherds Visit Jesus. Angels told the shepherds about the Savior's birth. They went quickly, found Mary, Joseph, and the baby, and told others what they had heard."
+  },
+  "story-shepherds-youth": {
+   "girl": "audio/girl/story-shepherds-youth.mp3",
+   "text": "Shepherds Visit Jesus. The shepherds responded to the angels' message with haste. After seeing the Christ child, they made known abroad what they had been told."
+  },
+  "story-wisemen-little": {
+   "girl": "audio/girl/story-wisemen-little.mp3",
+   "text": "Wise Men Follow the Star. Wise men saw a new star. They followed it to find Jesus and gave Him gifts."
+  },
+  "story-wisemen-primary": {
+   "girl": "audio/girl/story-wisemen-primary.mp3",
+   "text": "Wise Men Follow the Star. Wise men from the east saw the star of the new King. They followed it, found young Jesus with Mary, and gave Him gifts of gold, frankincense, and myrrh."
+  },
+  "story-wisemen-youth": {
+   "girl": "audio/girl/story-wisemen-youth.mp3",
+   "text": "Wise Men Follow the Star. The wise men traveled far to worship the newborn King. When they saw the star, they \"rejoiced with exceeding great joy\" and offered gifts."
+  },
+  "story-boyjesus-little": {
+   "girl": "audio/girl/story-boyjesus-little.mp3",
+   "text": "Young Jesus in the Temple. When Jesus was twelve, Mary and Joseph found Him in the temple. He was learning and talking about Heavenly Father."
+  },
+  "story-boyjesus-primary": {
+   "girl": "audio/girl/story-boyjesus-primary.mp3",
+   "text": "Young Jesus in the Temple. When Jesus was twelve, His parents found Him in the temple with the teachers. He said, \"I must be about my Father's business.\""
+  },
+  "story-boyjesus-youth": {
+   "girl": "audio/girl/story-boyjesus-youth.mp3",
+   "text": "Young Jesus in the Temple. At twelve, Jesus was in the temple listening to and asking questions of the teachers. He knew His mission was to do His Father's work."
+  },
+  "story-baptism-little": {
+   "girl": "audio/girl/story-baptism-little.mp3",
+   "text": "Jesus Is Baptized. John baptized Jesus in the Jordan River. Heavenly Father said, \"This is my beloved Son.\""
+  },
+  "story-baptism-primary": {
+   "girl": "audio/girl/story-baptism-primary.mp3",
+   "text": "Jesus Is Baptized. John the Baptist baptized Jesus in the Jordan River. The Spirit came down like a dove, and the Father said, \"This is my beloved Son, in whom I am well pleased.\""
+  },
+  "story-baptism-youth": {
+   "girl": "audio/girl/story-baptism-youth.mp3",
+   "text": "Jesus Is Baptized. Jesus was baptized by immersion to \"fulfil all righteousness.\" The Holy Ghost descended like a dove, and the Father's voice bore witness of His Beloved Son."
+  },
+  "story-fishers-little": {
+   "girl": "audio/girl/story-fishers-little.mp3",
+   "text": "Follow Me. Jesus saw fishermen named Peter and Andrew. He said, \"Follow me.\" They left their nets and followed Him."
+  },
+  "story-fishers-primary": {
+   "girl": "audio/girl/story-fishers-primary.mp3",
+   "text": "Follow Me. Jesus called Peter and Andrew while they were fishing. He said, \"Follow me, and I will make you fishers of men.\" They straightway left their nets."
+  },
+  "story-fishers-youth": {
+   "girl": "audio/girl/story-fishers-youth.mp3",
+   "text": "Follow Me. Jesus called Peter, Andrew, James, and John from their fishing nets to be His disciples. They left everything and followed Him."
+  },
+  "story-storm-little": {
+   "girl": "audio/girl/story-storm-little.mp3",
+   "text": "Jesus Calms the Storm. A big storm came while Jesus and His friends were in a boat. Jesus said, \"Peace, be still.\" The wind stopped."
+  },
+  "story-storm-primary": {
+   "girl": "audio/girl/story-storm-primary.mp3",
+   "text": "Jesus Calms the Storm. A great storm filled the boat with water. The disciples woke Jesus, and He said to the sea, \"Peace, be still.\" There was a great calm."
+  },
+  "story-storm-youth": {
+   "girl": "audio/girl/story-storm-youth.mp3",
+   "text": "Jesus Calms the Storm. When the storm arose, Jesus rebuked the wind and said, \"Peace, be still.\" The disciples marveled: \"What manner of man is this, that even the wind and the sea obey him?\""
+  },
+  "story-water-little": {
+   "girl": "audio/girl/story-water-little.mp3",
+   "text": "Jesus Walks on Water. Jesus walked on the water to His friends. Peter was scared, and Jesus held his hand."
+  },
+  "story-water-primary": {
+   "girl": "audio/girl/story-water-primary.mp3",
+   "text": "Jesus Walks on Water. Jesus walked on the sea to His disciples. Peter walked toward Him, but when he was afraid he began to sink. Jesus caught him and said, \"O thou of little faith.\""
+  },
+  "story-water-youth": {
+   "girl": "audio/girl/story-water-youth.mp3",
+   "text": "Jesus Walks on Water. Peter walked on the water toward Jesus, but looking at the wind he was afraid and began to sink. Jesus \"immediately\" stretched forth His hand and caught him."
+  },
+  "story-five-thousand-little": {
+   "girl": "audio/girl/story-five-thousand-little.mp3",
+   "text": "Feeding the Five Thousand. A boy had five loaves and two fishes. Jesus blessed them, and there was enough food for thousands of people."
+  },
+  "story-five-thousand-primary": {
+   "girl": "audio/girl/story-five-thousand-primary.mp3",
+   "text": "Feeding the Five Thousand. A lad had five barley loaves and two fishes. Jesus blessed the food, and about five thousand people ate and were filled, with twelve baskets left over."
+  },
+  "story-five-thousand-youth": {
+   "girl": "audio/girl/story-five-thousand-youth.mp3",
+   "text": "Feeding the Five Thousand. With five loaves and two fishes, Jesus fed about five thousand men, besides women and children. The miracle shows His compassion and divine power."
+  },
+  "story-blind-little": {
+   "girl": "audio/girl/story-blind-little.mp3",
+   "text": "Jesus Heals a Blind Man. A man who could not see came to Jesus. Jesus healed him, and he could see!"
+  },
+  "story-blind-primary": {
+   "girl": "audio/girl/story-blind-primary.mp3",
+   "text": "Jesus Heals a Blind Man. Jesus healed a man who had been blind from birth. The man washed in the pool of Siloam and came back seeing, and he testified of Jesus."
+  },
+  "story-blind-youth": {
+   "girl": "audio/girl/story-blind-youth.mp3",
+   "text": "Jesus Heals a Blind Man. Jesus healed a man blind from birth. When questioned, the man said, \"One thing I know, that, whereas I was blind, now I see.\""
+  },
+  "story-children-little": {
+   "girl": "audio/girl/story-children-little.mp3",
+   "text": "Jesus Blesses the Children. Some people tried to keep children away from Jesus. Jesus said, \"Let the little children come.\" He held them and blessed them."
+  },
+  "story-children-primary": {
+   "girl": "audio/girl/story-children-primary.mp3",
+   "text": "Jesus Blesses the Children. Disciples tried to send the children away, but Jesus said, \"Suffer the little children to come unto me.\" He took them in His arms and blessed them."
+  },
+  "story-children-youth": {
+   "girl": "audio/girl/story-children-youth.mp3",
+   "text": "Jesus Blesses the Children. Jesus rebuked those who turned children away: \"Suffer the little children to come unto me, and forbid them not: for of such is the kingdom of God.\""
+  },
+  "story-samaritan-little": {
+   "girl": "audio/girl/story-samaritan-little.mp3",
+   "text": "The Good Samaritan. A man was hurt on the road. A Samaritan stopped to help him and take care of him. Jesus said to go and do the same."
+  },
+  "story-samaritan-primary": {
+   "girl": "audio/girl/story-samaritan-primary.mp3",
+   "text": "The Good Samaritan. Jesus told about a man hurt by robbers. A priest and a Levite passed by, but a Samaritan bandaged his wounds and cared for him. Jesus said, \"Go, and do thou likewise.\""
+  },
+  "story-samaritan-youth": {
+   "girl": "audio/girl/story-samaritan-youth.mp3",
+   "text": "The Good Samaritan. In the parable of the good Samaritan, the Samaritan showed compassion to a wounded stranger. Jesus taught that our neighbor is anyone who needs our help."
+  },
+  "story-lostsheep-little": {
+   "girl": "audio/girl/story-lostsheep-little.mp3",
+   "text": "The Lost Sheep. A shepherd had one hundred sheep. One got lost. He left the others and searched until he found it. Then he was so happy!"
+  },
+  "story-lostsheep-primary": {
+   "girl": "audio/girl/story-lostsheep-primary.mp3",
+   "text": "The Lost Sheep. Jesus taught that a shepherd with a hundred sheep will leave the ninety and nine to find the one that is lost, and rejoice when he finds it."
+  },
+  "story-lostsheep-youth": {
+   "girl": "audio/girl/story-lostsheep-youth.mp3",
+   "text": "The Lost Sheep. In the parable of the lost sheep, Jesus shows that He seeks each person who is lost. There is joy in heaven when one sinner repents."
+  },
+  "story-prodigal-little": {
+   "girl": "audio/girl/story-prodigal-little.mp3",
+   "text": "The Prodigal Son. A son went far away and made bad choices. When he came home, his father ran to hug him."
+  },
+  "story-prodigal-primary": {
+   "girl": "audio/girl/story-prodigal-primary.mp3",
+   "text": "The Prodigal Son. A son left home and wasted everything. When he came back sorry, his father saw him far off, ran to him, and welcomed him with joy."
+  },
+  "story-prodigal-youth": {
+   "girl": "audio/girl/story-prodigal-youth.mp3",
+   "text": "The Prodigal Son. The parable of the prodigal son teaches that Heavenly Father waits for us with open arms. When we repent and return, He rejoices."
+  },
+  "story-tenlepers-little": {
+   "girl": "audio/girl/story-tenlepers-little.mp3",
+   "text": "The Thankful Leper. Jesus healed ten sick men. Only one came back to say thank you. Jesus was glad he remembered."
+  },
+  "story-tenlepers-primary": {
+   "girl": "audio/girl/story-tenlepers-primary.mp3",
+   "text": "The Thankful Leper. Jesus healed ten lepers. Only one, a Samaritan, returned to thank Him and glorify God. Jesus asked, \"Were there not ten cleansed?\""
+  },
+  "story-tenlepers-youth": {
+   "girl": "audio/girl/story-tenlepers-youth.mp3",
+   "text": "The Thankful Leper. Of the ten lepers Jesus healed, only one returned to give thanks. Gratitude is part of following Jesus Christ."
+  },
+  "story-zacchaeus-little": {
+   "girl": "audio/girl/story-zacchaeus-little.mp3",
+   "text": "Jesus and Zacchaeus. Zacchaeus was short, so he climbed a tree to see Jesus. Jesus said, \"Come down, I want to visit your house.\""
+  },
+  "story-zacchaeus-primary": {
+   "girl": "audio/girl/story-zacchaeus-primary.mp3",
+   "text": "Jesus and Zacchaeus. Zacchaeus climbed a sycamore tree to see Jesus. Jesus looked up and said, \"Make haste, and come down; for to day I must abide at thy house.\""
+  },
+  "story-zacchaeus-youth": {
+   "girl": "audio/girl/story-zacchaeus-youth.mp3",
+   "text": "Jesus and Zacchaeus. Jesus noticed Zacchaeus in the tree and went to his home. Zacchaeus repented and promised to make things right, and Jesus said salvation had come to his house."
+  },
+  "story-sacrament-little": {
+   "girl": "audio/girl/story-sacrament-little.mp3",
+   "text": "The Last Supper. Jesus ate a special meal with His Apostles. He blessed bread and gave it to them to remember Him."
+  },
+  "story-sacrament-primary": {
+   "girl": "audio/girl/story-sacrament-primary.mp3",
+   "text": "The Last Supper. At the Last Supper, Jesus blessed bread and wine and gave them to His Apostles, saying, \"This do in remembrance of me.\" We remember Him with the sacrament."
+  },
+  "story-sacrament-youth": {
+   "girl": "audio/girl/story-sacrament-youth.mp3",
+   "text": "The Last Supper. Jesus instituted the sacrament at the Last Supper. The bread and water remind us of His body and blood, and we promise to always remember Him."
+  },
+  "story-gethsemane-little": {
+   "girl": "audio/girl/story-gethsemane-little.mp3",
+   "text": "Jesus Prays in Gethsemane. Jesus prayed in a garden called Gethsemane. He suffered for our sins because He loves us. He said, \"Not my will, but thine, be done.\""
+  },
+  "story-gethsemane-primary": {
+   "girl": "audio/girl/story-gethsemane-primary.mp3",
+   "text": "Jesus Prays in Gethsemane. In the Garden of Gethsemane, Jesus suffered for our sins. He prayed, \"Not my will, but thine, be done.\" Because of Him, we can repent and be forgiven."
+  },
+  "story-gethsemane-youth": {
+   "girl": "audio/girl/story-gethsemane-youth.mp3",
+   "text": "Jesus Prays in Gethsemane. In Gethsemane, Jesus took upon Himself the sins, pains, and sorrows of all people. He submitted to the Father: \"Nevertheless not my will, but thine, be done.\""
+  },
+  "story-risen-little": {
+   "girl": "audio/girl/story-risen-little.mp3",
+   "text": "Jesus Is Risen. Jesus died on the cross. On the third day He lived again! Angels said, \"He is not here, but is risen.\""
+  },
+  "story-risen-primary": {
+   "girl": "audio/girl/story-risen-primary.mp3",
+   "text": "Jesus Is Risen. Jesus died on the cross and was buried. On the third day He rose again. Angels told the women, \"He is not here, but is risen.\""
+  },
+  "story-risen-youth": {
+   "girl": "audio/girl/story-risen-youth.mp3",
+   "text": "Jesus Is Risen. On the third day Jesus Christ rose from the tomb with a glorified body. Because He lives, every person will be resurrected."
+  },
+  "story-samuel-little": {
+   "girl": "audio/girl/story-samuel-little.mp3",
+   "text": "Samuel Tells of Jesus. A prophet named Samuel stood on a wall. He told the people that Jesus would be born in five years, and there would be signs."
+  },
+  "story-samuel-primary": {
+   "girl": "audio/girl/story-samuel-primary.mp3",
+   "text": "Samuel Tells of Jesus. Samuel the Lamanite stood on the city wall and prophesied that in five years the Son of God would come, and he told the signs of His birth."
+  },
+  "story-samuel-youth": {
+   "girl": "audio/girl/story-samuel-youth.mp3",
+   "text": "Samuel Tells of Jesus. Samuel the Lamanite prophesied from the wall of Zarahemla that five years more would come and then the Son of God would come to redeem believers."
+  },
+  "story-sign-little": {
+   "girl": "audio/girl/story-sign-little.mp3",
+   "text": "The Night with No Darkness. When Jesus was born, the people in America saw a new star. The night was as bright as day!"
+  },
+  "story-sign-primary": {
+   "girl": "audio/girl/story-sign-primary.mp3",
+   "text": "The Night with No Darkness. On the night before Jesus was born, there was no darkness in the Americas. A new star appeared, just as Samuel had prophesied."
+  },
+  "story-sign-youth": {
+   "girl": "audio/girl/story-sign-youth.mp3",
+   "text": "The Night with No Darkness. At the Savior's birth, the sun set but it did not get dark, and a new star appeared. The faithful saw the signs Samuel the Lamanite had foretold."
+  },
+  "story-nephites-little": {
+   "girl": "audio/girl/story-nephites-little.mp3",
+   "text": "Jesus Visits the Americas. After Jesus was resurrected, He came down from heaven to the people in America. He let them feel the prints in His hands."
+  },
+  "story-nephites-primary": {
+   "girl": "audio/girl/story-nephites-primary.mp3",
+   "text": "Jesus Visits the Americas. After His Resurrection, Jesus Christ came down from heaven to the people at the temple in Bountiful. He said, \"Behold, I am Jesus Christ.\" They felt the prints in His hands and feet."
+  },
+  "story-nephites-youth": {
+   "girl": "audio/girl/story-nephites-youth.mp3",
+   "text": "Jesus Visits the Americas. The resurrected Christ descended to the Nephites and invited them to feel the prints in His hands and feet, \"that ye may know that I am... the God of Israel.\""
+  },
+  "story-nephchild-little": {
+   "girl": "audio/girl/story-nephchild-little.mp3",
+   "text": "Jesus Blesses the Nephite Children. Jesus asked for the children to be brought to Him. He blessed them one by one, and angels came down around them."
+  },
+  "story-nephchild-primary": {
+   "girl": "audio/girl/story-nephchild-primary.mp3",
+   "text": "Jesus Blesses the Nephite Children. Jesus asked the Nephites to bring their little children. He blessed them one by one and prayed for them, and angels came down and ministered to them."
+  },
+  "story-nephchild-youth": {
+   "girl": "audio/girl/story-nephchild-youth.mp3",
+   "text": "Jesus Blesses the Nephite Children. Jesus wept with joy as He blessed the Nephite children one by one. Angels descended and ministered to them while the people watched."
+  },
+  "story-grove-little": {
+   "girl": "audio/girl/story-grove-little.mp3",
+   "text": "Joseph Sees Jesus. A boy named Joseph prayed in a grove of trees. Heavenly Father and Jesus Christ appeared to him."
+  },
+  "story-grove-primary": {
+   "girl": "audio/girl/story-grove-primary.mp3",
+   "text": "Joseph Sees Jesus. Joseph Smith prayed in a grove to know which church was right. He saw a pillar of light, and Heavenly Father and Jesus Christ appeared to him."
+  },
+  "story-grove-youth": {
+   "girl": "audio/girl/story-grove-youth.mp3",
+   "text": "Joseph Sees Jesus. In the Sacred Grove, Joseph Smith saw God the Father and His Son Jesus Christ. The Father said, \"This is My Beloved Son. Hear Him!\""
+  }
+ }
+}

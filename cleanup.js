@@ -569,6 +569,7 @@
       h("div", { class: "b6-story-icon", "aria-hidden": "true", text: st.icon }),
       h("h1", { class: "b6-h1", text: st.title }),
       h("p", { class: "b6-story-text", text: text }),
+      window.B6Voice ? window.B6Voice.controls(["story-" + st.id + "-" + band], st.title + ". " + text) : null,
       h("p", { class: "b6-ref", text: st.ref })
     ]);
     var qbox = h("div", { class: "b6-quiz" }, [h("h2", { class: "b6-h2", text: st.q })]);
