@@ -96,6 +96,7 @@
     STORIES.forEach(function (st) { items.push({ key: "story:" + st.id, title: st.title, icon: st.icon, route: "story/" + st.id, group: "Stories of Jesus", kind: "story", id: st.id }); });
     PAGES[band].forEach(function (p) { items.push({ key: "page:" + p, title: "Color: " + PAGE_TITLES[p], icon: "\ud83c\udfa8", route: "color", group: "Coloring", kind: "page", id: p }); });
     BAND_ACTS[band].forEach(function (a) { items.push({ key: "act:" + a, title: ACTS[a][0], icon: ACTS[a][1], route: a, group: "Puzzles & quiet games", kind: "act", id: a }); });
+    items.push({ key: "aof:ring", title: "Articles of Faith \u00b7 Temple Ring", icon: "\ud83d\udcdc", route: "aof", group: "Articles of Faith", kind: "aof" });
     return items;
   }
   function isDone(it, j, pp, m) {
@@ -105,6 +106,7 @@
     if (it.kind === "quest") return !!(j.quests && j.quests[it.id]) || !!earned[it.key];
     if (it.kind === "armor") return !!(j.armor && j.armor[it.id]);
     if (it.kind === "story") return !!(m.stories && m.stories[it.id]);
+    if (it.kind === "aof") return !!(window.B6AOF && B6AOF.passedCount() >= 13);
     if (it.kind === "page") return !!(j.pages && j.pages[it.id]) || !!earned["color:" + it.id];
     if (it.kind === "act") {
       if (pp.stamps && pp.stamps[it.id]) return true;
@@ -206,6 +208,7 @@
     set("band", b);
     boardState.band = b;
     var target = "#/" + b + (act ? "/" + act : "");
+    if (act === "aof" && current.act === "aof" && current.extra) target += "/" + current.extra;
     if (activeLayer && (activeLayer.kind === "ages" || activeLayer.kind === "inline")) {
       var layer = activeLayer;
       if (location.hash === target) {
@@ -351,7 +354,24 @@
         tile("\ud83c\udfc6", "My Rewards", stones(p.journey) + (stones(p.journey) === 1 ? " temple stone" : " temple stones"), function () { go(band, "rewards"); }),
         tile("\ud83c\udfc5", "Disciples Board", "See your friends", function () { go(band, "board"); })
       ]),
+      aofHomeTile(band),
       progressBar(p)
+    ]);
+  }
+  function aofSummary() {
+    try { return window.B6AOF && B6AOF.summary ? B6AOF.summary() : { mastered: 0, passed: 0 }; } catch (e) { return { mastered: 0, passed: 0 }; }
+  }
+  function aofHomeTile(band) {
+    var s = aofSummary();
+    var sub = s.passed ? "\u2713 " + s.passed + " of 13 passed off \u00b7 \u2b50 " + s.mastered + " mastered" : "Learn all 13 \u00b7 earn your temple ring";
+    return h("button", { type: "button", class: "b6-tile aof-home-tile", onclick: function () { go(band, "aof"); } }, [
+      h("span", { class: "b6-tile-icon", "aria-hidden": "true", text: "\ud83d\udcdc" }),
+      h("span", { class: "aof-home-text" }, [
+        h("span", { class: "b6-tile-title", text: "Articles of Faith" }),
+        h("span", { class: "aof-home-challenge", text: "\u2b50 Temple Ring Challenge" }),
+        h("span", { class: "b6-tile-sub", text: sub })
+      ]),
+      h("span", { class: "aof-home-go", "aria-hidden": "true", text: "\u203a" })
     ]);
   }
 
@@ -384,6 +404,11 @@
     if (r.act === "cards" || r.act === "passport") return base + "/rewards";
     if (r.act === "stickers") return base + "/color";
     if (r.act === "quests" && r.extra) return base + "/quests";
+    if (r.act === "aof") {
+      if (!r.extra) return base;
+      var am = r.extra.match(/^(\d{1,2})-(learn|order|fill|scramble|letters)$/);
+      return am ? base + "/aof/" + am[1] : base + "/aof";
+    }
     return base + "/all";
   }
   function replaceRoute(target) {
@@ -520,6 +545,10 @@
 
     var acts = p.items.filter(function (it) { return it.kind === "act"; });
     var ad = acts.filter(function (it) { return it.done; }).length;
+    var aofS = aofSummary();
+    main.append(h("h2", { class: "b6-h2", text: "Articles of Faith" }), h("div", { class: "b6-play-grid" }, [
+      card("\ud83d\udcdc", "Articles of Faith \u00b7 Temple Ring Challenge", aofS.passed + " of 13 passed off", aofS.passed, 13, function () { go(band, "aof"); })
+    ]));
     main.append(h("h2", { class: "b6-h2", text: "Puzzles & quiet games  \u00b7  " + ad + "/" + acts.length }));
     var ag = h("div", { class: "b6-play-grid" });
     acts.forEach(function (it) {
@@ -748,6 +777,8 @@
           if (guestJourney && !get("journey:" + rec.id, null)) set("journey:" + rec.id, guestJourney);
           if (guestPass && !get("passport:" + rec.id, null)) set("passport:" + rec.id, guestPass);
           if (guestKid && !get("kid:" + rec.id, null)) set("kid:" + rec.id, guestKid);
+          var guestAof = get("aof:guest", null);
+          if (guestAof && !get("aof:" + rec.id, null)) set("aof:" + rec.id, guestAof);
         }
         all.profiles = all.profiles.filter(function (x) { return x.id !== rec.id; }).concat([rec]).slice(-8);
         all.activeId = rec.id;
@@ -905,7 +936,7 @@
   }
 
   // ---------- chrome ----------
-  var OURS = { "": 1, all: 1, rewards: 1, board: 1, join: 1, story: 1 };
+  var OURS = { "": 1, all: 1, rewards: 1, board: 1, join: 1, story: 1, aof: 1 };
   function decorateChrome(r) {
     var header = document.querySelector("#app header.top");
     if (header && !header.dataset.b6) {
@@ -928,7 +959,7 @@
       nav.replaceChildren();
       nav.classList.add("b6-tabs");
       tabs.forEach(function (t) {
-        var on = t[0] === cur || (t[0] === "all" && cur === "story") || (t[0] === "rewards" && cur === "cards") || (t[0] === "board" && cur === "join");
+        var on = t[0] === cur || (t[0] === "all" && cur === "story") || (t[0] === "" && cur === "aof") || (t[0] === "rewards" && cur === "cards") || (t[0] === "board" && cur === "join");
         if (t[0] === "color" && cur === "stickers") on = true;
         nav.append(h("button", { type: "button", class: "b6-tab" + (on ? " on" : ""), onclick: function () { go(r.band, t[0]); } }, [
           h("span", { class: "b6-tab-icon", "aria-hidden": "true", text: t[1] }), h("span", { text: t[2] })
@@ -1011,6 +1042,7 @@
         else if (r.act === "board") renderBoard(main, r.band);
         else if (r.act === "join") renderJoin(main, r.band, r.extra);
         else if (r.act === "story") renderStory(main, r.band, r.extra);
+        else if (r.act === "aof") { if (window.B6AOF) B6AOF.render(main, r.band, r.extra); else renderHome(main, r.band); }
         window.scrollTo(0, 0);
       } else {
         main.classList.remove("b6-main");
@@ -1067,5 +1099,9 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(start, 0); });
   else setTimeout(start, 0);
 
-  window.B6D = { progress: progress, catalog: catalog };
+  window.B6D = {
+    progress: progress, catalog: catalog, award: award,
+    backBtn: function () { return backBtn(); },
+    ageBar: function (band, act, extra) { return currentAgeBar(band, act); }
+  };
 })();
